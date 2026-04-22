@@ -1,0 +1,19 @@
+[Unit]
+Description=Telegram STT Bot
+After=network.target
+
+[Service]
+Type=simple
+User=tgstt
+Group=tgstt
+WorkingDirectory=/opt/tg-stt-bot
+EnvironmentFile=/opt/tg-stt-bot/.env
+ExecStart=/opt/tg-stt-bot/.venv/bin/python -m app.main
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

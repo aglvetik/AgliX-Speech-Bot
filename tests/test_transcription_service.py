@@ -37,12 +37,21 @@ async def test_transcription_service_raises_on_empty_text() -> None:
 
 
 @pytest.mark.asyncio
-async def test_transcription_service_keeps_words_and_smooths_duplicates() -> None:
+async def test_transcription_service_preserves_repeated_words_and_phrases() -> None:
     service = TranscriptionService(
-        transcriber=FakeTranscriber(" one, two, three  это и блять это и еще 500 "),
+        transcriber=FakeTranscriber(
+            " one, two, three  "
+            "\u0418\u0442\u0430\u043a \u0418\u0442\u0430\u043a \u0418\u0442\u0430\u043a "
+            "\u044d\u0442\u043e \u0438 \u0431\u043b\u044f\u0442\u044c "
+            "\u044d\u0442\u043e \u0438 \u0435\u0449\u0435 500 "
+        ),
         timeout_seconds=5,
     )
 
     result = await service.transcribe(Path("/tmp/audio.ogg"))
 
-    assert result == "one, two, three это и блять еще 500"
+    assert (
+        result
+        == "one, two, three \u0418\u0442\u0430\u043a \u0418\u0442\u0430\u043a \u0418\u0442\u0430\u043a "
+        "\u044d\u0442\u043e \u0438 \u0431\u043b\u044f\u0442\u044c \u044d\u0442\u043e \u0438 \u0435\u0449\u0435 500"
+    )

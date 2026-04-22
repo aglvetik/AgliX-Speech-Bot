@@ -3,7 +3,6 @@ from __future__ import annotations
 from html import escape
 
 from app.bot.localization import t
-from app.utils.text import clean_transcript
 
 
 EXPANDABLE_TRANSCRIPT_THRESHOLD = 450
@@ -24,7 +23,7 @@ def format_transcription_response(
     transcript: str,
     expandable: bool | None = None,
 ) -> str:
-    text = escape(clean_transcript(transcript))
+    text = escape(transcript)
     should_expand = len(text) > EXPANDABLE_TRANSCRIPT_THRESHOLD if expandable is None else expandable
     tag = "blockquote expandable" if should_expand else "blockquote"
     return f"<{tag}>{text}</blockquote>"
